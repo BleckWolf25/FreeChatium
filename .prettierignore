@@ -1,0 +1,18 @@
+# @file .prettierignore
+#
+# @version 1.0.0
+# @author BleckWolf25
+# @contributors
+# @license MIT
+#
+# @description
+# Prettier ignore configuration file.
+#
+# @since 2025-10-24
+# @updated 2025-10-24
+#
+# @see { @link https://github.com/prettier/prettier/blob/main/docs/ignore.md | PrettierIgnore documentation }
+# ---------- CONFIGURATION
+node_modules
+.next
+pnpm-lock.yaml

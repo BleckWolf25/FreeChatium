@@ -1,0 +1,107 @@
+/**
+ * @file schema.prisma
+ *
+ * @version 1.0.0
+ * @author BleckWolf25
+ * @contributors
+ * @license MIT
+ *
+ * @description
+ * Prisma schema definition for FreeChatium application database.
+ * Defines data models for users, chats, and messages with proper relations.
+ *
+ * @since 2025-10-24
+ * @updated 2025-10-24
+ */
+
+// ---------- GENERATORS
+// Database client configuration for Prisma
+generator client {
+  provider = "prisma-client-js"  // Generates Prisma Client for TypeScript/JavaScript
+}
+
+// ---------- DATASOURCE
+// Database connection configuration
+datasource db {
+  provider = "postgresql"        // Uses PostgreSQL as the database system
+  url      = env("DATABASE_URL") // Connection string from environment variables
+}
+
+// ---------- MODELS
+/**
+ * User model representing application users
+ * Stores user authentication and profile information
+ */
+model User {
+  // Primary key using cuid for unique identifier
+  id        String   @id @default(cuid())
+
+  // User's email address, must be unique across all users
+  email     String   @unique
+
+  // Optional display name for the user
+  name      String?
+
+  // Timestamp when user account was created
+  createdAt DateTime @default(now())
+
+  // Timestamp when user account was last updated
+  updatedAt DateTime @updatedAt
+
+  // One-to-many relationship: User can have multiple chats
+  chats     Chat[]
+}
+
+/**
+ * Chat model representing conversation sessions
+ * Each chat belongs to a user and contains multiple messages
+ */
+model Chat {
+  // Primary key using cuid for unique identifier
+  id        String    @id @default(cuid())
+
+  // Title/name of the chat conversation
+  title     String
+
+  // AI model identifier used for this chat (e.g., "gpt-4", "claude-3")
+  model     String
+
+  // Foreign key referencing the User who owns this chat
+  userId    String
+
+  // Many-to-one relationship: Chat belongs to a User
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // One-to-many relationship: Chat contains multiple Messages
+  messages  Message[]
+
+  // Timestamp when chat was created
+  createdAt DateTime  @default(now())
+
+  // Timestamp when chat was last updated (new messages, title changes, etc.)
+  updatedAt DateTime  @updatedAt
+}
+
+/**
+ * Message model representing individual messages within a chat
+ * Messages can be from user, assistant, or system roles
+ */
+model Message {
+  // Primary key using cuid for unique identifier
+  id        String   @id @default(cuid())
+
+  // Role of the message sender: "user", "assistant", or "system"
+  role      String
+
+  // Text content of the message, stored as TEXT type for longer messages
+  content   String   @db.Text
+
+  // Foreign key referencing the Chat this message belongs to
+  chatId    String
+
+  // Many-to-one relationship: Message belongs to a Chat
+  chat      Chat     @relation(fields: [chatId], references: [id], onDelete: Cascade)
+
+  // Timestamp when message was created
+  createdAt DateTime @default(now())
+}

@@ -1,0 +1,18 @@
+/*
+ * @file globals.css
+ *
+ * @version 1.0.0
+ * @author BleckWolf25
+ * @contributors
+ * @license MIT
+ *
+ * @description
+ * Global styles for FreeChatium app with Tailwind CSS v4.
+ *
+ * @since 2025-10-24
+ * @updated 2025-10-24
+ */
+/* ============================================ */
+/* IMPORTS                                      */
+/* ============================================ */
+@import 'tailwindcss';

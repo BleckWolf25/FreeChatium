@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "display": "Base TypeScript Configuration",
+  "compilerOptions": {
+    // ECMAScript target (latest for all features)
+    "target": "ES2024",
+    // Type definitions for browser APIs and latest JS features
+    "lib": ["DOM", "DOM.Iterable", "ES2024"],
+    // Module system
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    // JS / TS file handling
+    "allowJs": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    // Type safety and correctness
+    "strict": true,
+    "exactOptionalPropertyTypes": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "forceConsistentCasingInFileNames": true,
+    "noImplicitReturns": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "useUnknownInCatchVariables": true,
+    "strictBindCallApply": true,
+    // Code hygiene
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "allowUnusedLabels": false,
+    "allowUnreachableCode": false,
+    // Performance
+    "incremental": true,
+    // CI/CD
+    "tsBuildInfoFile": ".tsbuildinfo",
+    // Path aliases
+    "paths": {
+      "@/*": ["./*"]
+    }
+  },
+  // File inclusions
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
+  ],
+  // File exclusions
+  "exclude": ["node_modules"]
+}

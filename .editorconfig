@@ -1,0 +1,34 @@
+# @file .editorconfig
+#
+# @version 1.0.0
+# @author BleckWolf25
+# @contributors
+# @license MIT
+#
+# @description
+# EditorConfig configuration file.
+#
+# @since 2025-10-24
+# @updated 2025-10-24
+#
+# @see { @link https://editorconfig.org/ | EditorConfig official documentation }
+# ---------- CONFIGURATION
+# EditorConfig for consistent coding styles
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false
+
+[*.{yml,yaml}]
+indent_size = 2
+
+[Makefile]
+indent_style = tab

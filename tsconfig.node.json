@@ -1,0 +1,62 @@
+{
+  "compilerOptions": {
+    // ECMAScript target (Node.js 20+ / 22+)
+    "target": "ES2024",
+    "lib": ["ES2024"],
+
+    // Node module system compatibility
+    "module": "ESNext",
+    "moduleResolution": "node16",
+    "resolveJsonModule": true,
+    "verbatimModuleSyntax": true,
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "isolatedModules": true,
+    "types": ["node"],
+
+    // JS / TS file handling
+    "allowJs": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+
+    // Type safety and correctness
+    "strict": true,
+    "exactOptionalPropertyTypes": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "forceConsistentCasingInFileNames": true,
+    "importsNotUsedAsValues": "error",
+    "noImplicitReturns": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "useUnknownInCatchVariables": true,
+    "strictBindCallApply": true,
+
+    // Code hygiene
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "allowUnusedLabels": false,
+    "allowUnreachableCode": false,
+
+    // Performance / CI
+    "incremental": true,
+    "tsBuildInfoFile": ".node.tsbuildinfo",
+
+    // Path aliases
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./*"]
+    }
+  },
+
+  "include": [
+    "next.config.ts",
+    "postcss.config.mjs",
+    "database/**/*.ts",
+    "scripts/**/*.ts",
+    "*.config.*",
+    "*.mjs"
+  ],
+
+  "exclude": ["node_modules"]
+}
