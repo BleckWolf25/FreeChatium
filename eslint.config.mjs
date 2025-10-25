@@ -1,7 +1,7 @@
 /**
  * @file eslint.config.mjs
  *
- * @version 1.0.0
+ * @version 1.1.0
  * @author BleckWolf25
  * @contributors
  * @license MIT
@@ -11,7 +11,7 @@
  * Uses flat config format with core web vitals and TypeScript rules.
  *
  * @since 2025-10-24
- * @updated 2025-10-24
+ * @updated 2025-10-25
  *
  * @see {@link https://nextjs.org/docs/app/api-reference/config/eslint | Next.js ESLint Documentation}
  * @see {@link https://eslint.org/docs/latest/use/configure/configuration-files | ESLint Configuration Documentation}
@@ -35,6 +35,18 @@ const eslintConfig = defineConfig([
       },
     },
     rules: {
+      // Accessibility rules
+      'jsx-a11y/alt-text': 'error',
+      'jsx-a11y/anchor-has-content': 'error',
+      'jsx-a11y/aria-props': 'error',
+      'jsx-a11y/aria-role': 'error',
+      'jsx-a11y/aria-unsupported-elements': 'error',
+      'jsx-a11y/click-events-have-key-events': 'warn',
+      'jsx-a11y/interactive-supports-focus': 'warn',
+      'jsx-a11y/label-has-associated-control': 'error',
+      'jsx-a11y/no-autofocus': 'off',
+      'jsx-a11y/no-static-element-interactions': 'warn',
+
       // TypeScript strict rules
       '@typescript-eslint/no-explicit-any': 'error',
       '@typescript-eslint/no-unused-vars': [
