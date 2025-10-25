@@ -10,7 +10,7 @@
  * Tailwind CSS v4 configuration with light/dark theme support.
  *
  * @since 2025-10-24
- * @updated 2025-10-24
+ * @updated 2025-10-25
  *
  * @see {@link https://tailwindcss.com/docs/ | Tailwind CSS Documentation}
  * @see {@link https://tailwindcss.com/docs/theme | Tailwind CSS Themes Documentation}
@@ -25,6 +25,15 @@ const config: Config = {
   darkMode: 'class',
   theme: {
     extend: {
+      keyframes: {
+        shimmer: {
+          '0%': { backgroundPosition: '-200% 0' },
+          '100%': { backgroundPosition: '200% 0' },
+        },
+      },
+      animation: {
+        shimmer: 'shimmer 2s ease-in-out infinite',
+      },
       colors: {
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
