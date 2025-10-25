@@ -149,6 +149,7 @@ export function Skeleton({
     aspectRatio: props.aspectRatio,
   });
 
+  // ---------- RENDER
   // Render multiple skeleton elements when count > 1
   if (props.count > 1) {
     return (

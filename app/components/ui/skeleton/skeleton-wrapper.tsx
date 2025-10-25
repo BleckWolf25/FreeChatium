@@ -57,6 +57,7 @@ export function SkeletonWrapper({
 }: SkeletonWrapperProps) {
   if (loading) return <>{skeleton}</>;
 
+  // ---------- RENDER
   return (
     <div className={clsx(fadeIn && 'animate-in fade-in duration-300')}>
       {children}

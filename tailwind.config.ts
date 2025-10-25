@@ -30,9 +30,15 @@ const config: Config = {
           '0%': { backgroundPosition: '-200% 0' },
           '100%': { backgroundPosition: '200% 0' },
         },
+        shake: {
+          '0%, 100%': { transform: 'translateX(0)' },
+          '25%': { transform: 'translateX(-4px)' },
+          '75%': { transform: 'translateX(4px)' },
+        },
       },
       animation: {
         shimmer: 'shimmer 2s ease-in-out infinite',
+        shake: 'shake 0.3s ease-in-out',
       },
       colors: {
         background: 'hsl(var(--background))',
