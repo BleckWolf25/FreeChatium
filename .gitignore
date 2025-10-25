@@ -1,6 +1,6 @@
 # @file .gitignore
 #
-# @version 1.0.0
+# @version 1.0.1
 # @author BleckWolf25
 # @contributors
 # @license MIT
@@ -61,6 +61,11 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
+
+# Lock files
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
 
 # Cache
 .cache/
