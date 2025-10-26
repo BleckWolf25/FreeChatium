@@ -10,7 +10,7 @@
  * Input UI element.
  *
  * @since 2025-10-25
- * @updated 2025-10-25
+ * @updated 2025-10-26
  */
 // ---------- IMPORTS
 'use client';
@@ -405,8 +405,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
       hasRightContent && 'pr-10',
       disabled && 'opacity-50 cursor-not-allowed',
       floatingLabel && '!py-0',
-      'placeholder:text-gray-400 dark:placeholder:text-gray-500',
-      'text-gray-900 dark:text-gray-100',
+      'placeholder:text-muted-foreground',
+      'text-foreground',
       type === 'password' &&
         '[&::-ms-reveal]:hidden [&::-ms-clear]:hidden [&::-webkit-contacts-auto-fill-button]:hidden [&::-webkit-credentials-auto-fill-button]:hidden',
       className
@@ -423,17 +423,15 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             'absolute pointer-events-none',
             hasLeftContent ? 'left-8' : 'left-4',
             isFocused || hasValue
-              ? '-top-2 text-xs bg-white dark:bg-gray-800 px-1'
+              ? '-top-2 text-xs bg-background px-1'
               : 'top-1/2 -translate-y-1/2 text-sm',
           ]
         : ['block mb-1.5', LABEL_SIZES[size]],
-      isFocused && 'text-blue-600 dark:text-blue-400',
-      displayStatus === 'error' && 'text-red-600 dark:text-red-400',
-      displayStatus === 'success' && 'text-green-600 dark:text-green-400',
-      displayStatus === 'warning' && 'text-yellow-600 dark:text-yellow-400',
-      !isFocused &&
-        displayStatus === 'default' &&
-        'text-gray-700 dark:text-gray-300'
+      isFocused && 'text-ring',
+      displayStatus === 'error' && 'text-danger',
+      displayStatus === 'success' && 'text-success',
+      displayStatus === 'warning' && 'text-warning',
+      !isFocused && displayStatus === 'default' && 'text-foreground'
     );
 
     /**
@@ -442,10 +440,10 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
      */
     const helperTextClasses = clsx(
       'text-xs mt-1.5 transition-all duration-200',
-      displayStatus === 'error' && 'text-red-600 dark:text-red-400',
-      displayStatus === 'success' && 'text-green-600 dark:text-green-400',
-      displayStatus === 'warning' && 'text-yellow-600 dark:text-yellow-400',
-      displayStatus === 'default' && 'text-gray-500 dark:text-gray-400'
+      displayStatus === 'error' && 'text-danger',
+      displayStatus === 'success' && 'text-success',
+      displayStatus === 'warning' && 'text-warning',
+      displayStatus === 'default' && 'text-muted-foreground'
     );
 
     // ---------- RENDER
@@ -454,13 +452,13 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         {label && !floatingLabel && (
           <label className={labelClasses}>
             {label}
-            {props.required && <span className="ml-1 text-red-500">*</span>}
+            {props.required && <span className="text-danger ml-1">*</span>}
           </label>
         )}
 
         <div className={clsx('relative', floatingLabel && 'pt-2')}>
           {(leftIcon ?? prefix) && (
-            <div className="pointer-events-none absolute top-1/2 left-3 z-10 -translate-y-1/2 text-gray-400 dark:text-gray-500">
+            <div className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 z-10 -translate-y-1/2">
               {prefix ? <span className="text-sm">{prefix}</span> : leftIcon}
             </div>
           )}
@@ -468,7 +466,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           {floatingLabel && label && (
             <label htmlFor={props.id} className={labelClasses}>
               {label}
-              {props.required && <span className="ml-1 text-red-500">*</span>}
+              {props.required && <span className="text-danger ml-1">*</span>}
             </label>
           )}
 
@@ -493,14 +491,14 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           />
 
           {hasRightContent && (
-            <div className="absolute top-1/2 right-3 z-10 flex -translate-y-1/2 items-center gap-1 text-gray-400 dark:text-gray-500">
+            <div className="text-muted-foreground absolute top-1/2 right-3 z-10 flex -translate-y-1/2 items-center gap-1">
               {suffix && <span className="text-sm">{suffix}</span>}
               {showClearButton && (
                 <button
                   type="button"
                   onClick={handleClear}
                   aria-label="Clear input"
-                  className="flex min-h-[44px] min-w-[44px] items-center justify-center transition-colors hover:text-gray-600 dark:hover:text-gray-300"
+                  className="hover:text-foreground flex min-h-[44px] min-w-[44px] items-center justify-center transition-colors"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -510,10 +508,10 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
                   type="button"
                   onClick={handleCopy}
                   aria-label={copied ? 'Copied' : 'Copy to clipboard'}
-                  className="pointer-events-auto flex min-h-[44px] min-w-[44px] items-center justify-center transition-colors hover:text-gray-600 dark:hover:text-gray-300"
+                  className="hover:text-foreground pointer-events-auto flex min-h-[44px] min-w-[44px] items-center justify-center transition-colors"
                 >
                   {copied ? (
-                    <Check className="h-4 w-4 text-green-500" />
+                    <Check className="text-success h-4 w-4" />
                   ) : (
                     <Copy className="h-4 w-4" />
                   )}
@@ -524,7 +522,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
                   type="button"
                   onClick={togglePasswordVisibility}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="flex min-h-[44px] min-w-[44px] items-center justify-center transition-colors hover:text-gray-600 dark:hover:text-gray-300"
+                  className="hover:text-foreground flex min-h-[44px] min-w-[44px] items-center justify-center transition-colors"
                 >
                   {showPassword ? (
                     <EyeOff className="h-4 w-4" />
@@ -552,7 +550,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
               </p>
             )}
             {showCharCount && maxLength && (
-              <p className="ml-auto text-xs text-gray-500 dark:text-gray-400">
+              <p className="text-muted-foreground ml-auto text-xs">
                 {charCount}/{maxLength}
               </p>
             )}

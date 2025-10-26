@@ -10,7 +10,7 @@
  * Tests for ThemeToggle component.
  *
  * @since 2025-10-25
- * @updated 2025-10-25
+ * @updated 2025-10-26
  */
 // ---------- IMPORTS
 import { describe, it, expect, vi, beforeEach } from 'vitest';
@@ -177,7 +177,7 @@ describe('ThemeToggle', () => {
   it('renders different variants correctly', () => {
     const { rerender } = renderWithTheme(<ThemeToggle variant="filled" />);
     let button = screen.getByRole('button');
-    expect(button).toHaveClass('bg-gray-100');
+    expect(button).toHaveClass('bg-muted');
 
     rerender(
       <ThemeProvider>
@@ -193,7 +193,7 @@ describe('ThemeToggle', () => {
       </ThemeProvider>
     );
     button = screen.getByRole('button');
-    expect(button).toHaveClass('hover:bg-gray-100');
+    expect(button).toHaveClass('hover:bg-accent');
   });
 
   it('renders different icon sizes', () => {

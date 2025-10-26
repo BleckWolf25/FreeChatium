@@ -10,7 +10,7 @@
  * Input test file.
  *
  * @since 2025-10-25
- * @updated 2025-10-25
+ * @updated 2025-10-26
  */
 // ---------- IMPORTS
 import { render, fireEvent } from '@testing-library/react';
@@ -75,7 +75,7 @@ describe('Input', () => {
 
     it('applies filled variant', () => {
       const { container } = render(<Input variant="filled" />);
-      expect(container.querySelector('input')).toHaveClass('bg-gray-100');
+      expect(container.querySelector('input')).toHaveClass('bg-muted');
     });
 
     it('applies flushed variant', () => {
@@ -95,17 +95,17 @@ describe('Input', () => {
   describe('Status', () => {
     it('applies error status', () => {
       const { container } = render(<Input status="error" />);
-      expect(container.querySelector('input')).toHaveClass('border-red-500');
+      expect(container.querySelector('input')).toHaveClass('border-danger');
     });
 
     it('applies success status', () => {
       const { container } = render(<Input status="success" />);
-      expect(container.querySelector('input')).toHaveClass('border-green-500');
+      expect(container.querySelector('input')).toHaveClass('border-success');
     });
 
     it('applies warning status', () => {
       const { container } = render(<Input status="warning" />);
-      expect(container.querySelector('input')).toHaveClass('border-yellow-500');
+      expect(container.querySelector('input')).toHaveClass('border-warning');
     });
   });
 

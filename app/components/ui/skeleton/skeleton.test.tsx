@@ -10,7 +10,7 @@
  * Skeleton test file.
  *
  * @since 2025-10-25
- * @updated 2025-10-25
+ * @updated 2025-10-26
  */
 // ---------- IMPORTS
 import { render } from '@testing-library/react';
@@ -140,14 +140,15 @@ describe('Skeleton', () => {
     it('has base background color', () => {
       const { container } = render(<Skeleton />);
       expect(container.querySelector('[aria-hidden="true"]')).toHaveClass(
-        'bg-gray-200'
+        'bg-muted'
       );
     });
 
     it('has dark mode background color', () => {
       const { container } = render(<Skeleton />);
+      // bg-muted handles both light and dark modes via CSS variables
       expect(container.querySelector('[aria-hidden="true"]')).toHaveClass(
-        'dark:bg-gray-700'
+        'bg-muted'
       );
     });
   });

@@ -10,7 +10,7 @@
  * Input component constants.
  *
  * @since 2025-10-25
- * @updated 2025-10-25
+ * @updated 2025-10-26
  */
 // ---------- CONSTANTS
 /**
@@ -52,11 +52,9 @@ export const INPUT_SIZES = {
  * ```
  */
 export const INPUT_VARIANTS = {
-  default:
-    'border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 rounded-lg',
-  filled: 'border-0 bg-gray-100 dark:bg-gray-700 rounded-lg',
-  flushed:
-    'border-0 border-b-2 border-gray-300 dark:border-gray-600 rounded-none px-0',
+  default: 'border border-input bg-background rounded-lg',
+  filled: 'border-0 bg-muted rounded-lg',
+  flushed: 'border-0 border-b-2 border-input rounded-none px-0',
   unstyled: 'border-0 bg-transparent',
 } as const;
 
@@ -77,10 +75,10 @@ export const INPUT_VARIANTS = {
  * ```
  */
 export const INPUT_STATUS_COLORS = {
-  default: 'focus:border-blue-500 focus:ring-blue-500',
-  error: 'border-red-500 focus:border-red-500 focus:ring-red-500',
-  success: 'border-green-500 focus:border-green-500 focus:ring-green-500',
-  warning: 'border-yellow-500 focus:border-yellow-500 focus:ring-yellow-500',
+  default: 'focus:border-ring focus:ring-ring',
+  error: 'border-danger focus:border-danger focus:ring-danger',
+  success: 'border-success focus:border-success focus:ring-success',
+  warning: 'border-warning focus:border-warning focus:ring-warning',
 } as const;
 
 /**

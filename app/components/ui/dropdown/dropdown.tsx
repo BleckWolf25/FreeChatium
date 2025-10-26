@@ -10,7 +10,7 @@
  * Dropdown UI element.
  *
  * @since 2025-10-25
- * @updated 2025-10-25
+ * @updated 2025-10-26
  */
 // ---------- IMPORTS
 'use client';
@@ -594,7 +594,7 @@ export function Dropdown({
           'hover:bg-accent focus:bg-accent focus:outline-none',
           'disabled:pointer-events-none disabled:opacity-50',
           isFocused && 'bg-accent',
-          item.destructive && 'text-red-600 hover:bg-red-50',
+          item.destructive && 'text-danger hover:bg-danger/10',
           SIZE_CLASSES[size]
         )}
       >

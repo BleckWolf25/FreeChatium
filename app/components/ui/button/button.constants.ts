@@ -10,7 +10,7 @@
  * Button component constants for variants and sizes.
  *
  * @since 2025-10-25
- * @updated 2025-10-25
+ * @updated 2025-10-26
  */
 // ---------- CONSTANTS
 /**
@@ -37,12 +37,12 @@ export const VARIANT_CLASSES = {
   primary: 'bg-primary text-primary-foreground hover:bg-primary/90',
   secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80',
   ghost: 'hover:bg-accent hover:text-accent-foreground',
-  destructive: 'bg-red-600 text-white hover:bg-red-700',
+  destructive: 'bg-danger text-danger-foreground hover:bg-danger/90',
   outline:
-    'border-2 border-gray-300 bg-transparent hover:bg-accent hover:text-accent-foreground',
+    'border-2 border-border bg-transparent hover:bg-accent hover:text-accent-foreground',
   link: 'text-primary underline-offset-4 hover:underline',
-  success: 'bg-green-600 text-white hover:bg-green-700',
-  warning: 'bg-yellow-600 text-white hover:bg-yellow-700',
+  success: 'bg-success text-success-foreground hover:bg-success/90',
+  warning: 'bg-warning text-warning-foreground hover:bg-warning/90',
 } as const;
 
 /**

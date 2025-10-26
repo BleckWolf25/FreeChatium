@@ -10,7 +10,7 @@
  * Skeleton loading component.
  *
  * @since 2025-10-25
- * @updated 2025-10-25
+ * @updated 2025-10-26
  */
 // ---------- IMPORTS
 import { clsx } from 'clsx';
@@ -110,15 +110,15 @@ export function Skeleton({
    * @type {string}
    */
   const baseClasses = clsx(
-    'bg-gray-200 dark:bg-gray-700',
+    'bg-muted',
     props.animation === 'pulse' && 'animate-pulse',
     props.animation === 'wave' &&
-      'animate-shimmer bg-gradient-to-r from-gray-200 via-gray-100 to-gray-200 dark:from-gray-700 dark:via-gray-600 dark:to-gray-700 bg-[length:200%_100%]',
+      'animate-shimmer bg-gradient-to-r from-muted via-muted/50 to-muted bg-[length:200%_100%]',
     props.variant === 'text' && 'rounded h-4',
     props.variant === 'circular' && 'rounded-full',
     props.variant === 'rectangular' && 'rounded-none',
     props.variant === 'rounded' && 'rounded-lg',
-    props.border && 'border border-gray-300 dark:border-gray-600',
+    props.border && 'border border-border',
     props.shadow && 'shadow-sm',
     className
   );

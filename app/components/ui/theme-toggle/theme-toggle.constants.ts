@@ -10,7 +10,7 @@
  * ThemeToggle component constants.
  *
  * @since 2025-10-25
- * @updated 2025-10-25
+ * @updated 2025-10-26
  */
 // ---------- IMPORTS
 import type {
@@ -135,11 +135,9 @@ export const ICON_SIZES = {
  * ```
  */
 export const VARIANT_STYLES = {
-  filled:
-    'bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700',
-  outline:
-    'border-2 border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800',
-  ghost: 'hover:bg-gray-100 dark:hover:bg-gray-800',
+  filled: 'bg-muted hover:bg-muted/80',
+  outline: 'border-2 border-border hover:bg-accent',
+  ghost: 'hover:bg-accent',
 } as const satisfies Record<ButtonVariant, string>;
 
 /**

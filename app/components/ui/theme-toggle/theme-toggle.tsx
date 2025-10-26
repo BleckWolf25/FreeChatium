@@ -10,7 +10,7 @@
  * ThemeToggle UI element.
  *
  * @since 2025-10-25
- * @updated 2025-10-25
+ * @updated 2025-10-26
  */
 // ---------- IMPORTS
 'use client';
@@ -247,7 +247,7 @@ export function ThemeToggle({
     return (
       <div
         className={clsx(
-          'h-10 w-10 animate-pulse rounded-md bg-gray-200 dark:bg-gray-800',
+          'bg-muted h-10 w-10 animate-pulse rounded-md',
           className
         )}
       />
@@ -280,25 +280,17 @@ export function ThemeToggle({
     >
       <animated.div style={iconSpring} className="flex items-center">
         {iconContent ? (
-          <span
-            className={clsx(
-              'text-gray-700 dark:text-gray-300',
-              ICON_SIZES[iconSize]
-            )}
-          >
+          <span className={clsx('text-foreground', ICON_SIZES[iconSize])}>
             {iconContent}
           </span>
         ) : (
           <IconComponent
-            className={clsx(
-              'text-gray-700 dark:text-gray-300',
-              ICON_SIZES[iconSize]
-            )}
+            className={clsx('text-foreground', ICON_SIZES[iconSize])}
           />
         )}
       </animated.div>
       {showLabel && (
-        <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+        <span className="text-foreground text-sm font-medium">
           {THEME_LABELS[theme]}
         </span>
       )}

@@ -10,7 +10,7 @@
  * Spinner test file.
  *
  * @since 2025-10-25
- * @updated 2025-10-25
+ * @updated 2025-10-26
  */
 // ---------- IMPORTS
 import { render } from '@testing-library/react';
@@ -83,22 +83,22 @@ describe('Spinner', () => {
   describe('Colors', () => {
     it('applies primary color', () => {
       const { container } = render(<Spinner color="primary" />);
-      expect(container.querySelector('svg')).toHaveClass('text-gray-900');
+      expect(container.querySelector('svg')).toHaveClass('text-primary');
     });
 
     it('applies destructive color', () => {
       const { container } = render(<Spinner color="destructive" />);
-      expect(container.querySelector('svg')).toHaveClass('text-red-600');
+      expect(container.querySelector('svg')).toHaveClass('text-danger');
     });
 
     it('applies success color', () => {
       const { container } = render(<Spinner color="success" />);
-      expect(container.querySelector('svg')).toHaveClass('text-green-600');
+      expect(container.querySelector('svg')).toHaveClass('text-success');
     });
 
     it('applies warning color', () => {
       const { container } = render(<Spinner color="warning" />);
-      expect(container.querySelector('svg')).toHaveClass('text-yellow-600');
+      expect(container.querySelector('svg')).toHaveClass('text-warning');
     });
   });
 
