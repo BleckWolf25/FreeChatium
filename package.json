@@ -13,8 +13,7 @@
   "type": "module",
   "license": "MIT",
   "engines": {
-    "node": ">=22.0.0",
-    "pnpm": ">=10.0.0"
+    "node": ">=22.0.0"
   },
   "scripts": {
     "dev": "rimraf .next && next dev",
@@ -36,6 +35,7 @@
     "deps:update": "pnpm update --latest --interactive",
     "prepare": "husky",
     "postinstall": "prisma generate --schema=./database/schema.prisma",
+    "preinstall": "corepack enable && corepack prepare pnpm@10.0.0 --activate",
     "cleanup": "rimraf .tsbuildinfo pnpm-lock.yaml pnpm-workspace.yaml node_modules .next .next-env.d.ts"
   },
   "dependencies": {
