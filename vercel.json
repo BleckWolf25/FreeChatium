@@ -1,0 +1,9 @@
+{
+  "build": {
+    "env": {
+      "PNPM_HOME": "/vercel/.pnpm",
+      "PATH": "/vercel/.pnpm:$PATH"
+    }
+  },
+  "installCommand": "corepack enable && corepack prepare pnpm@10.0.0 --activate && pnpm install"
+}
