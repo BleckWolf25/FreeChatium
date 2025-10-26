@@ -25,11 +25,26 @@ import { Skeleton } from '@/app/components/ui/skeleton';
 import { Spinner } from '@/app/components/ui/spinner';
 import { ThemeToggle } from '@/app/components/ui/theme-toggle';
 import { Dropdown } from '@/app/components/ui/dropdown';
+import {
+  Modal,
+  ModalHeader,
+  ModalBody,
+  ModalFooter,
+} from '@/app/components/ui/modal';
 import { Star, Heart, Trash2, Search } from 'lucide-react';
+import { useModal } from '@/app/hooks';
 
 // ---------- PAGE
 export default function ShowcasePage() {
   const [inputValue, setInputValue] = useState('');
+  const modal1 = useModal();
+  const modal2 = useModal();
+  const modal3 = useModal();
+  const modal4 = useModal();
+  const modal5 = useModal();
+  const modal6 = useModal();
+  const modal7 = useModal();
+  const modal8 = useModal();
 
   // ---------- RENDER
   return (
@@ -232,6 +247,248 @@ export default function ShowcasePage() {
             ]}
             onSelect={(value) => console.log('Selected:', value)}
           />
+        </Card>
+
+        {/* Modal */}
+        <Card className="p-6">
+          <h2 className="text-foreground mb-4 text-2xl font-semibold">Modal</h2>
+          <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
+            <Button onClick={modal1.open}>Basic Modal</Button>
+            <Button onClick={modal2.open} variant="secondary">
+              Sizes
+            </Button>
+            <Button onClick={modal3.open} variant="outline">
+              Animations
+            </Button>
+            <Button onClick={modal4.open} variant="ghost">
+              Alert Variant
+            </Button>
+            <Button onClick={modal5.open} variant="success">
+              Loading State
+            </Button>
+            <Button onClick={modal6.open} variant="warning">
+              No Close on Click
+            </Button>
+            <Button onClick={modal7.open} variant="destructive">
+              Nested Modals
+            </Button>
+            <Button onClick={modal8.open} variant="link">
+              Scrollable
+            </Button>
+          </div>
+
+          {/* Basic Modal */}
+          <Modal
+            open={modal1.isOpen}
+            onClose={modal1.close}
+            ariaLabel="Basic modal"
+          >
+            <ModalHeader>
+              <h3 className="text-lg font-semibold">Basic Modal</h3>
+            </ModalHeader>
+            <ModalBody>
+              <p className="text-muted-foreground">
+                This is a basic modal with header, body, and footer. Features:
+              </p>
+              <ul className="text-muted-foreground mt-2 list-disc space-y-1 pl-5">
+                <li>Press ESC to close</li>
+                <li>Click outside to close</li>
+                <li>Focus trap inside modal</li>
+                <li>Accessibility support</li>
+                <li>React Spring animations</li>
+              </ul>
+            </ModalBody>
+            <ModalFooter>
+              <Button variant="ghost" onClick={modal1.close}>
+                Cancel
+              </Button>
+              <Button variant="primary" onClick={modal1.close}>
+                Confirm
+              </Button>
+            </ModalFooter>
+          </Modal>
+
+          {/* Sizes Modal */}
+          <Modal
+            open={modal2.isOpen}
+            onClose={modal2.close}
+            size="lg"
+            ariaLabel="Sizes demo"
+          >
+            <ModalHeader>
+              <h3 className="text-lg font-semibold">Modal Sizes</h3>
+            </ModalHeader>
+            <ModalBody>
+              <p className="text-muted-foreground mb-4">
+                Available sizes: sm, md (default), lg, xl, full
+              </p>
+              <div className="space-y-2">
+                <p className="text-sm">
+                  <strong>sm:</strong> 400px max width
+                </p>
+                <p className="text-sm">
+                  <strong>md:</strong> 600px max width
+                </p>
+                <p className="text-sm">
+                  <strong>lg:</strong> 800px max width (current)
+                </p>
+                <p className="text-sm">
+                  <strong>xl:</strong> 1000px max width
+                </p>
+                <p className="text-sm">
+                  <strong>full:</strong> Full screen
+                </p>
+              </div>
+            </ModalBody>
+            <ModalFooter>
+              <Button onClick={modal2.close}>Close</Button>
+            </ModalFooter>
+          </Modal>
+
+          {/* Animations Modal */}
+          <Modal
+            open={modal3.isOpen}
+            onClose={modal3.close}
+            animation="scale"
+            ariaLabel="Animations demo"
+          >
+            <ModalHeader>
+              <h3 className="text-lg font-semibold">Animations</h3>
+            </ModalHeader>
+            <ModalBody>
+              <p className="text-muted-foreground mb-4">
+                This modal uses scale animation. Available options:
+              </p>
+              <ul className="text-muted-foreground list-disc space-y-1 pl-5">
+                <li>
+                  <strong>fade:</strong> Fade in/out (default)
+                </li>
+                <li>
+                  <strong>slide-up:</strong> Slide from bottom
+                </li>
+                <li>
+                  <strong>slide-down:</strong> Slide from top
+                </li>
+                <li>
+                  <strong>scale:</strong> Scale in/out (current)
+                </li>
+                <li>
+                  <strong>none:</strong> No animation
+                </li>
+              </ul>
+              <p className="text-muted-foreground mt-4 text-sm">
+                Respects prefers-reduced-motion for accessibility
+              </p>
+            </ModalBody>
+            <ModalFooter>
+              <Button onClick={modal3.close}>Close</Button>
+            </ModalFooter>
+          </Modal>
+
+          {/* Alert Variant Modal */}
+          <Modal
+            open={modal4.isOpen}
+            onClose={modal4.close}
+            variant="alert"
+            ariaLabel="Delete confirmation"
+            size="sm"
+          >
+            <ModalHeader>
+              <h3 className="text-danger text-lg font-semibold">
+                Delete Item?
+              </h3>
+            </ModalHeader>
+            <ModalBody>
+              <p className="text-muted-foreground">
+                This action cannot be undone. The alert variant uses
+                role=&quot;alertdialog&quot; for screen readers.
+              </p>
+            </ModalBody>
+            <ModalFooter>
+              <Button variant="ghost" onClick={modal4.close}>
+                Cancel
+              </Button>
+              <Button variant="destructive" onClick={modal4.close}>
+                Delete
+              </Button>
+            </ModalFooter>
+          </Modal>
+
+          {/* Loading State Modal */}
+          <Modal
+            open={modal5.isOpen}
+            onClose={modal5.close}
+            loading
+            ariaLabel="Loading content"
+          />
+
+          {/* No Close on Click Modal */}
+          <Modal
+            open={modal6.isOpen}
+            onClose={modal6.close}
+            closeOnOverlayClick={false}
+            ariaLabel="No close on click"
+          >
+            <ModalHeader>
+              <h3 className="text-lg font-semibold">Click Outside Disabled</h3>
+            </ModalHeader>
+            <ModalBody>
+              <p className="text-muted-foreground">
+                Try clicking outside - the modal will shake instead of closing!
+                You must use the close button or press ESC.
+              </p>
+            </ModalBody>
+            <ModalFooter>
+              <Button onClick={modal6.close}>Close</Button>
+            </ModalFooter>
+          </Modal>
+
+          {/* Nested Modals */}
+          <Modal
+            open={modal7.isOpen}
+            onClose={modal7.close}
+            ariaLabel="Parent modal"
+          >
+            <ModalHeader>
+              <h3 className="text-lg font-semibold">Nested Modals</h3>
+            </ModalHeader>
+            <ModalBody>
+              <p className="text-muted-foreground mb-4">
+                Modal stacking with proper z-index management. ESC closes only
+                the top modal.
+              </p>
+              <Button onClick={modal8.open}>Open Nested Modal</Button>
+            </ModalBody>
+            <ModalFooter>
+              <Button onClick={modal7.close}>Close</Button>
+            </ModalFooter>
+          </Modal>
+
+          {/* Scrollable Modal */}
+          <Modal
+            open={modal8.isOpen}
+            onClose={modal8.close}
+            maxHeight="max-h-[60vh]"
+            ariaLabel="Scrollable content"
+          >
+            <ModalHeader>
+              <h3 className="text-lg font-semibold">Scrollable Content</h3>
+            </ModalHeader>
+            <ModalBody>
+              <p className="text-muted-foreground mb-4">
+                This modal has a max-height and scrollable content.
+              </p>
+              {Array.from({ length: 20 }).map((_, i) => (
+                <p key={i} className="text-muted-foreground mb-2">
+                  Line {i + 1}: Lorem ipsum dolor sit amet, consectetur
+                  adipiscing elit.
+                </p>
+              ))}
+            </ModalBody>
+            <ModalFooter>
+              <Button onClick={modal8.close}>Close</Button>
+            </ModalFooter>
+          </Modal>
         </Card>
 
         {/* Color Palette */}

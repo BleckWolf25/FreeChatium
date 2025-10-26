@@ -10,12 +10,12 @@
  * Tests for useTheme hook.
  *
  * @since 2025-10-25
- * @updated 2025-10-25
+ * @updated 2025-10-26
  */
 // ---------- IMPORTS
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
-import { useTheme } from './use-theme';
+import { useTheme } from '../use-theme';
 import { ThemeProvider } from '@/app/providers';
 
 // ---------- MOCKS
