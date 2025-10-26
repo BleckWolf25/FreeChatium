@@ -31,6 +31,7 @@ import {
   ModalBody,
   ModalFooter,
 } from '@/app/components/ui/modal';
+import { Divider } from '@/app/components/ui/divider';
 import { Star, Heart, Trash2, Search } from 'lucide-react';
 import { useModal } from '@/app/hooks';
 
@@ -489,6 +490,126 @@ export default function ShowcasePage() {
               <Button onClick={modal8.close}>Close</Button>
             </ModalFooter>
           </Modal>
+        </Card>
+
+        {/* Divider */}
+        <Card className="p-6">
+          <h2 className="text-foreground mb-4 text-2xl font-semibold">
+            Divider
+          </h2>
+          <div className="space-y-6">
+            <div>
+              <p className="text-muted-foreground mb-3 text-sm">
+                Basic horizontal divider
+              </p>
+              <Divider />
+            </div>
+            <div>
+              <p className="text-muted-foreground mb-3 text-sm">
+                With label (center)
+              </p>
+              <Divider label="OR" />
+            </div>
+            <div>
+              <p className="text-muted-foreground mb-3 text-sm">
+                With label (left)
+              </p>
+              <Divider label="Section" align="left" />
+            </div>
+            <div>
+              <p className="text-muted-foreground mb-3 text-sm">
+                With label (right)
+              </p>
+              <Divider label="End" align="right" />
+            </div>
+            <div>
+              <p className="text-muted-foreground mb-3 text-sm">
+                Thickness variants
+              </p>
+              <div className="space-y-4">
+                <Divider thickness="thin" />
+                <Divider thickness="medium" />
+                <Divider thickness="thick" />
+              </div>
+            </div>
+            <div>
+              <p className="text-muted-foreground mb-3 text-sm">Line styles</p>
+              <div className="space-y-4">
+                <Divider lineStyle="solid" />
+                <Divider lineStyle="dashed" />
+                <Divider lineStyle="dotted" />
+              </div>
+            </div>
+            <div>
+              <p className="text-muted-foreground mb-3 text-sm">
+                Spacing variants
+              </p>
+              <div className="space-y-1">
+                <p className="text-xs">None</p>
+                <Divider spacing="none" />
+                <p className="text-xs">Small</p>
+                <Divider spacing="sm" />
+                <p className="text-xs">Medium (default)</p>
+                <Divider spacing="md" />
+                <p className="text-xs">Large</p>
+                <Divider spacing="lg" />
+              </div>
+            </div>
+            <div>
+              <p className="text-muted-foreground mb-3 text-sm">
+                With icon/badge in label
+              </p>
+              <Divider label={<Badge variant="primary">New Section</Badge>} />
+            </div>
+            <div>
+              <p className="text-muted-foreground mb-3 text-sm">Custom color</p>
+              <Divider color="#3b82f6" thickness="medium" />
+            </div>
+            <div>
+              <p className="text-muted-foreground mb-3 text-sm">
+                Animated (fade-in)
+              </p>
+              <Divider animated label="Animated Divider" />
+            </div>
+            <div>
+              <p className="text-muted-foreground mb-3 text-sm">Label sizes</p>
+              <div className="space-y-4">
+                <Divider label="Extra Small" labelSize="xs" />
+                <Divider label="Small" labelSize="sm" />
+                <Divider label="Medium" labelSize="md" />
+                <Divider label="Large" labelSize="lg" />
+              </div>
+            </div>
+            <div>
+              <p className="text-muted-foreground mb-3 text-sm">
+                Decorative elements
+              </p>
+              <div className="space-y-4">
+                <Divider decorative="dots" />
+                <Divider decorative="circles" />
+                <Divider decorative="squares" />
+              </div>
+            </div>
+            <div>
+              <p className="text-muted-foreground mb-3 text-sm">
+                Vertical divider
+              </p>
+              <div
+                className="flex items-center gap-4"
+                style={{ height: '100px' }}
+              >
+                <span>Left</span>
+                <Divider orientation="vertical" />
+                <span>Middle</span>
+                <Divider
+                  orientation="vertical"
+                  thickness="medium"
+                  lineStyle="dashed"
+                />
+                <span>Right</span>
+              </div>
+            </div>
+          </div>
         </Card>
 
         {/* Color Palette */}
