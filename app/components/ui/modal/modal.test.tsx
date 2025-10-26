@@ -18,7 +18,7 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useRef } from 'react';
 import { Modal, ModalHeader, ModalBody, ModalFooter } from '.';
-import { useModal } from '@/app/hooks/use-modal';
+import { useModal } from '@/hooks';
 
 // ---------- MOCKS
 // Mock window.matchMedia

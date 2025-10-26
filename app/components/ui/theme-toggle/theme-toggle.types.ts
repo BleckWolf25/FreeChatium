@@ -14,7 +14,7 @@
  */
 // ----------IMPORTS
 import type { ReactNode } from 'react';
-import type { Theme } from '@/app/providers';
+import type { Theme } from '@/providers';
 
 // ---------- TYPES
 /**

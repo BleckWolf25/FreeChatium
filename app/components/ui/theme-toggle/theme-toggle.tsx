@@ -19,7 +19,7 @@ import { useCallback, useMemo, useEffect, useState } from 'react';
 import { useSpring, animated, config } from 'react-spring';
 import { Sun, Moon, Monitor } from 'lucide-react';
 import { clsx } from 'clsx';
-import { useTheme } from '@/app/hooks/use-theme';
+import { useTheme } from '@/hooks/use-theme';
 import type { ThemeToggleProps } from './theme-toggle.types';
 import {
   ANIMATION_CONFIGS,

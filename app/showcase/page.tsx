@@ -17,24 +17,24 @@
 'use client';
 
 import { useState } from 'react';
-import { Badge } from '@/app/components/ui/badge';
-import { Button } from '@/app/components/ui/button';
-import { Card } from '@/app/components/ui/card';
-import { Input } from '@/app/components/ui/input';
-import { Skeleton } from '@/app/components/ui/skeleton';
-import { Spinner } from '@/app/components/ui/spinner';
-import { ThemeToggle } from '@/app/components/ui/theme-toggle';
-import { Dropdown } from '@/app/components/ui/dropdown';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Skeleton } from '@/components/ui/skeleton';
+import { Spinner } from '@/components/ui/spinner';
+import { ThemeToggle } from '@/components/ui/theme-toggle';
+import { Dropdown } from '@/components/ui/dropdown';
 import {
   Modal,
   ModalHeader,
   ModalBody,
   ModalFooter,
-} from '@/app/components/ui/modal';
-import { Divider } from '@/app/components/ui/divider';
-import { useToast } from '@/app/hooks/use-toast';
+} from '@/components/ui/modal';
+import { Divider } from '@/components/ui/divider';
+import { useToast } from '@/hooks/use-toast';
 import { Star, Heart, Trash2, Search } from 'lucide-react';
-import { useModal } from '@/app/hooks';
+import { useModal } from '@/hooks';
 
 // ---------- PAGE
 export default function ShowcasePage() {

@@ -16,7 +16,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { ThemeToggle } from './theme-toggle';
-import { ThemeProvider } from '@/app/providers';
+import { ThemeProvider } from '@/providers';
 
 // ---------- MOCKS
 const localStorageMock = (() => {

@@ -16,7 +16,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
 import { useTheme } from '../use-theme';
-import { ThemeProvider } from '@/app/providers';
+import { ThemeProvider } from '@/providers';
 
 // ---------- MOCKS
 const localStorageMock = (() => {

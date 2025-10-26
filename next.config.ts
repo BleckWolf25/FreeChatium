@@ -24,6 +24,14 @@ import type { NextConfig } from 'next';
  */
 const isDev = process.env.NODE_ENV === 'development';
 
+/**
+ * Bundle Analyzer
+ */
+const withBundleAnalyzer =
+  process.env['ANALYZE'] === 'true'
+    ? (await import('@next/bundle-analyzer')).default({ enabled: true })
+    : (config: NextConfig) => config;
+
 // ---------- CONFIGURATION
 /** @type {import('next').NextConfig} */
 const nextConfig: NextConfig = {
@@ -110,4 +118,4 @@ const nextConfig: NextConfig = {
 };
 
 // ---------- EXPORTS
-export default nextConfig;
+export default withBundleAnalyzer(nextConfig);

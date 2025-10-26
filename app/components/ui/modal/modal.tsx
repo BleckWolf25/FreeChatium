@@ -29,7 +29,7 @@ import { useTransition, useSpring } from 'react-spring';
 import { X } from 'lucide-react';
 import type { ModalProps } from './modal.types';
 import { ANIMATION_CONFIGS, SHAKE_ANIMATION } from './modal.constants';
-import { useModalStack, getTopModalId } from '@/app/hooks/use-modal-stack';
+import { useModalStack, getTopModalId } from '@/hooks/use-modal-stack';
 import { ModalOverlay } from './modal-overlay';
 import { ModalContent } from './modal-content';
 import { Spinner } from '../spinner';

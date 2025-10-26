@@ -21,7 +21,7 @@ import { createPortal } from 'react-dom';
 import { useTransition, animated } from '@react-spring/web';
 import clsx from 'clsx';
 import { Toast } from './toast';
-import { useToastContext } from '@/app/hooks/use-toast-context';
+import { useToastContext } from '@/hooks/use-toast-context';
 import type { ToastContainerProps, ToastPosition } from './toast.types';
 import {
   DEFAULT_POSITION,

@@ -17,8 +17,8 @@
 'use client';
 
 import { useContext } from 'react';
-import { ToastContext } from '@/app/providers/toast-provider';
-import type { ToastContextValue } from '@/app/components/ui/toast/toast.types';
+import { ToastContext } from '@/providers/toast-provider';
+import type { ToastContextValue } from '@/components/ui/toast/toast.types';
 
 // ---------- HOOK
 /**

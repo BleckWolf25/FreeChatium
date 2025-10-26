@@ -15,7 +15,7 @@
 // ---------- IMPORTS
 import { describe, it, expect } from 'vitest';
 import { renderHook, act, waitFor } from '@testing-library/react';
-import { ToastProvider } from '@/app/providers/toast-provider';
+import { ToastProvider } from '@/providers/toast-provider';
 import { useToast } from '../use-toast';
 import { useToastContext } from '../use-toast-context';
 

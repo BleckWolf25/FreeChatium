@@ -16,7 +16,7 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen, renderHook, act } from '@testing-library/react';
 import { ToastProvider } from '../toast-provider';
-import { useToastContext } from '@/app/hooks/use-toast-context';
+import { useToastContext } from '@/hooks/use-toast-context';
 
 // ---------- TESTS
 describe('ToastProvider', () => {

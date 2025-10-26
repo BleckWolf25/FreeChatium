@@ -21,11 +21,11 @@ import { createContext, useState, useCallback } from 'react';
 import type {
   ToastProps,
   ToastContextValue,
-} from '@/app/components/ui/toast/toast.types';
+} from '@/components/ui/toast/toast.types';
 import {
   PRIORITY_VALUES,
   DEFAULT_PRIORITY,
-} from '@/app/components/ui/toast/toast.constants';
+} from '@/components/ui/toast/toast.constants';
 
 // ---------- CONTEXT
 /**

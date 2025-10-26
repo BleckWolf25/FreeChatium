@@ -18,8 +18,8 @@
 'use client';
 
 import { useCallback } from 'react';
-import { useToastContext } from '@/app/hooks/use-toast-context';
-import type { ToastProps } from '@/app/components/ui/toast/toast.types';
+import { useToastContext } from '@/hooks/use-toast-context';
+import type { ToastProps } from '@/components/ui/toast/toast.types';
 
 // ---------- HOOK
 /**

@@ -17,7 +17,7 @@
 'use client';
 
 import { useContext } from 'react';
-import { ThemeContext } from '@/app/providers/theme-provider';
+import { ThemeContext } from '@/providers/theme-provider';
 
 // ---------- HOOK
 /**
