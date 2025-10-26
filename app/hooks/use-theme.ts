@@ -10,9 +10,8 @@
  * Theme management hook.
  *
  * @since 2025-10-25
- * @updated 2025-10-25
+ * @updated 2025-10-26
  */
-
 // ---------- IMPORTS
 'use client';
 
