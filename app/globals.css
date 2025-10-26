@@ -1,16 +1,16 @@
 /*
  * @file globals.css
  *
- * @version 1.0.1
+ * @version 1.0.0
  * @author BleckWolf25
- * @contributors
+ * @contributors mmesquita23
  * @license MIT
  *
  * @description
  * Global styles for FreeChatium app with Tailwind CSS v4.
  *
  * @since 2025-10-24
- * @updated 2025-10-25
+ * @updated 2025-10-26
  */
 /* ============================================ */
 /* IMPORTS                                      */
@@ -18,52 +18,263 @@
 @import 'tailwindcss';
 
 /* ============================================ */
-/* THEME VARIABLES                              */
+/* FREECHATIUM THEME - Professional & Clean     */
 /* ============================================ */
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
-    --primary: 240 5.9% 10%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 240 5.9% 10%;
-    --radius: 0.5rem;
-  }
+:root {
+  --background: 0 0% 100%;
+  --foreground: 0 0% 9%;
 
-  .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
-  }
+  /* Primary - Sophisticated Charcoal */
+  --primary: 0 0% 15%;
+  --primary-foreground: 0 0% 98%;
+
+  /* Secondary - Warm Gray */
+  --secondary: 0 0% 96%;
+  --secondary-foreground: 0 0% 15%;
+
+  /* Accent - Subtle Slate */
+  --accent: 215 16% 47%;
+  --accent-foreground: 0 0% 98%;
+
+  /* Muted - Soft Neutral */
+  --muted: 0 0% 96%;
+  --muted-foreground: 0 0% 45%;
+
+  /* Borders & Inputs */
+  --border: 0 0% 90%;
+  --input: 0 0% 90%;
+  --ring: 0 0% 20%;
+  --radius: 0.5rem;
+
+  /* Cards - Clean White */
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 9%;
+
+  /* Status Colors */
+  --success: 142 71% 45%;
+  --success-foreground: 0 0% 100%;
+  --warning: 38 92% 50%;
+  --warning-foreground: 0 0% 100%;
+  --danger: 0 84% 60%;
+  --danger-foreground: 0 0% 100%;
+  --info: 221 83% 53%;
+  --info-foreground: 0 0% 100%;
+}
+
+/* ============================================ */
+/* DARK THEME - Professional Dark               */
+/* ============================================ */
+.dark {
+  --background: 0 0% 9%;
+  --foreground: 0 0% 98%;
+
+  /* Primary - Soft White */
+  --primary: 0 0% 98%;
+  --primary-foreground: 0 0% 9%;
+
+  /* Secondary - Dark Gray */
+  --secondary: 0 0% 15%;
+  --secondary-foreground: 0 0% 98%;
+
+  /* Accent - Muted Slate */
+  --accent: 215 20% 65%;
+  --accent-foreground: 0 0% 9%;
+
+  /* Muted - Subtle Dark */
+  --muted: 0 0% 15%;
+  --muted-foreground: 0 0% 65%;
+
+  /* Borders & Inputs */
+  --border: 0 0% 18%;
+  --input: 0 0% 18%;
+  --ring: 0 0% 83%;
+
+  /* Cards - Elevated Dark */
+  --card: 0 0% 12%;
+  --card-foreground: 0 0% 98%;
+
+  /* Status Colors */
+  --success: 142 69% 58%;
+  --success-foreground: 0 0% 9%;
+  --warning: 38 92% 50%;
+  --warning-foreground: 0 0% 9%;
+  --danger: 0 72% 51%;
+  --danger-foreground: 0 0% 98%;
+  --info: 217 91% 60%;
+  --info-foreground: 0 0% 9%;
+}
+
+/* ============================================ */
+/* THEME MAPPING                                */
+/* ============================================ */
+@theme {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-success: hsl(var(--success));
+  --color-success-foreground: hsl(var(--success-foreground));
+  --color-warning: hsl(var(--warning));
+  --color-warning-foreground: hsl(var(--warning-foreground));
+  --color-danger: hsl(var(--danger));
+  --color-danger-foreground: hsl(var(--danger-foreground));
+  --color-info: hsl(var(--info));
+  --color-info-foreground: hsl(var(--info-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --radius: var(--radius);
 }
 
 /* ============================================ */
 /* BASE STYLES                                  */
 /* ============================================ */
-@layer base {
-  * {
-    border-color: hsl(var(--border));
+* {
+  border-color: hsl(var(--border));
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+  font-family: var(--font-geist-sans, ui-sans-serif);
+}
+
+/* ============================================ */
+/* THEME TRANSITIONS                            */
+/* ============================================ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+/* ============================================ */
+/* CARD STYLES                                  */
+/* ============================================ */
+@layer components {
+  .card {
+    /* Base card styles for consistent appearance */
+    background-color: hsl(var(--card));
+    color: hsl(var(--card-foreground));
+    border-radius: var(--radius);
+    box-shadow:
+      0 1px 3px 0 rgba(0, 0, 0, 0.1),
+      0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    transition:
+      box-shadow 0.15s ease-in-out,
+      transform 0.15s ease-in-out;
   }
-  body {
-    background-color: hsl(var(--background));
-    color: hsl(var(--foreground));
+
+  /* Dark mode shadows */
+  .dark .card {
+    box-shadow:
+      0 1px 3px 0 rgba(255, 255, 255, 0.1),
+      0 1px 2px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  /* Elevated card variant - stronger shadows for both light and dark modes */
+  .card-elevated {
+    box-shadow:
+      0 10px 15px -3px rgba(0, 0, 0, 0.1),
+      0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  }
+
+  .dark .card-elevated {
+    box-shadow:
+      0 10px 15px -3px rgba(255, 255, 255, 0.1),
+      0 4px 6px -2px rgba(255, 255, 255, 0.05);
+  }
+
+  /* Hover effects for interactive cards */
+  .card-interactive {
+    cursor: pointer;
+  }
+
+  .card-interactive:hover {
+    box-shadow:
+      0 4px 6px -1px rgba(0, 0, 0, 0.1),
+      0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    transform: translateY(-1px);
+  }
+
+  .dark .card-interactive:hover {
+    box-shadow:
+      0 4px 6px -1px rgba(255, 255, 255, 0.1),
+      0 2px 4px -1px rgba(255, 255, 255, 0.06);
+  }
+
+  /* Focus states */
+  .card:focus-visible,
+  .card:focus-within {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  /* Disabled state */
+  .card-disabled {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  /* Loading state */
+  .card-loading {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.2),
+      transparent
+    );
+    animation: shimmer 1.5s infinite;
+  }
+
+  .dark .card-loading::after {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.1),
+      transparent
+    );
+  }
+}
+
+/* ============================================ */
+/* ANIMATIONS                                   */
+/* ============================================ */
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
   }
 }

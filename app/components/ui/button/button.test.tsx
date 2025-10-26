@@ -10,7 +10,7 @@
  * Button test file.
  *
  * @since 2025-10-25
- * @updated 2025-10-25
+ * @updated 2025-10-26
  */
 // ---------- IMPORTS
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
@@ -84,7 +84,7 @@ describe('Button', () => {
 
     it('applies destructive variant', () => {
       render(<Button variant="destructive">Delete</Button>);
-      expect(screen.getByText('Delete')).toHaveClass('bg-red-600');
+      expect(screen.getByText('Delete')).toHaveClass('bg-danger');
     });
 
     it('applies outline variant', () => {
@@ -99,12 +99,12 @@ describe('Button', () => {
 
     it('applies success variant', () => {
       render(<Button variant="success">Success</Button>);
-      expect(screen.getByText('Success')).toHaveClass('bg-green-600');
+      expect(screen.getByText('Success')).toHaveClass('bg-success');
     });
 
     it('applies warning variant', () => {
       render(<Button variant="warning">Warning</Button>);
-      expect(screen.getByText('Warning')).toHaveClass('bg-yellow-600');
+      expect(screen.getByText('Warning')).toHaveClass('bg-warning');
     });
   });
 

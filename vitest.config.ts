@@ -10,7 +10,7 @@
  * Vitest configuration for FreeChatium app with Next.js 16.
  *
  * @since 2025-10-24
- * @updated 2025-10-24
+ * @updated 2025-10-26
  *
  * @see {@link https://vitest.dev/config | Vitest Configuration Documentation}
  */
@@ -26,10 +26,29 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: './vitest.setup.ts',
+    coverage: {
+      provider: 'v8',
+      reporter: ['text', 'json', 'html'],
+      exclude: [
+        'node_modules/',
+        '.next/',
+        'vitest.config.ts',
+        'vitest.setup.ts',
+        '**/*.d.ts',
+        '**/*.config.*',
+        '**/types/**',
+      ],
+    },
   },
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './'),
+      '@': path.resolve(__dirname, './app'),
+      '@/components': path.resolve(__dirname, './app/components'),
+      '@/hooks': path.resolve(__dirname, './app/hooks'),
+      '@/lib': path.resolve(__dirname, './app/lib'),
+      '@/types': path.resolve(__dirname, './app/types'),
+      '@/providers': path.resolve(__dirname, './app/providers'),
+      '@/database': path.resolve(__dirname, './database'),
     },
   },
 });

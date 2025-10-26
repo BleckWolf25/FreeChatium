@@ -7,12 +7,11 @@
  * @license MIT
  *
  * @description
- * UI components for FreeChatium app.
- * This file exports all UI components.
+ * Exports all providers.
  *
  * @since 2025-10-25
  * @updated 2025-10-25
  */
 // ---------- EXPORTS
-export * from './button';
-export * from './spinner';
+export { ThemeProvider, ThemeContext } from './theme-provider';
+export type { Theme, ThemeContextType } from './theme-provider';
