@@ -10,11 +10,13 @@
  * Global layout for FreeChatium app with Next.js 16.
  *
  * @since 2025-10-24
- * @updated 2025-10-25
+ * @updated 2025-10-26
  */
 // ---------- IMPORTS
 import type { Metadata } from 'next';
 import { ThemeProvider } from './providers';
+import { ToastProvider } from './providers/toast-provider';
+import { ToastContainer } from './components/ui/toast';
 import './globals.css';
 
 // ---------- METADATA
@@ -38,7 +40,12 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <ToastProvider>
+            {children}
+            <ToastContainer />
+          </ToastProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

@@ -32,12 +32,14 @@ import {
   ModalFooter,
 } from '@/app/components/ui/modal';
 import { Divider } from '@/app/components/ui/divider';
+import { useToast } from '@/app/hooks/use-toast';
 import { Star, Heart, Trash2, Search } from 'lucide-react';
 import { useModal } from '@/app/hooks';
 
 // ---------- PAGE
 export default function ShowcasePage() {
   const [inputValue, setInputValue] = useState('');
+  const toast = useToast();
   const modal1 = useModal();
   const modal2 = useModal();
   const modal3 = useModal();
@@ -490,6 +492,425 @@ export default function ShowcasePage() {
               <Button onClick={modal8.close}>Close</Button>
             </ModalFooter>
           </Modal>
+        </Card>
+
+        {/* Toast */}
+        <Card className="p-6">
+          <h2 className="text-foreground mb-4 text-2xl font-semibold">
+            Toast Notifications
+          </h2>
+          <div className="space-y-4">
+            <div>
+              <p className="text-muted-foreground mb-3 text-sm">
+                Basic variants with liquid glass effect
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Button
+                  onClick={() =>
+                    toast.success('Operation completed successfully!')
+                  }
+                >
+                  Success Toast
+                </Button>
+                <Button
+                  onClick={() => toast.error('An error occurred!')}
+                  variant="destructive"
+                >
+                  Error Toast
+                </Button>
+                <Button
+                  onClick={() => toast.warning('Please review this action')}
+                  variant="warning"
+                >
+                  Warning Toast
+                </Button>
+                <Button
+                  onClick={() => toast.info('Here is some information')}
+                  variant="secondary"
+                >
+                  Info Toast
+                </Button>
+                <Button
+                  onClick={() => toast.toast('Default notification')}
+                  variant="outline"
+                >
+                  Default Toast
+                </Button>
+              </div>
+            </div>
+            <div>
+              <p className="text-muted-foreground mb-3 text-sm">
+                Custom duration and options
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Button
+                  onClick={() =>
+                    toast.success('Quick message!', { duration: 2000 })
+                  }
+                >
+                  2s Duration
+                </Button>
+                <Button
+                  onClick={() =>
+                    toast.info('This stays until closed', { duration: 0 })
+                  }
+                  variant="secondary"
+                >
+                  No Auto-dismiss
+                </Button>
+                <Button
+                  onClick={() =>
+                    toast.success('No progress bar', { showProgress: false })
+                  }
+                >
+                  No Progress
+                </Button>
+                <Button
+                  onClick={() =>
+                    toast.error('Cannot close this', {
+                      showClose: false,
+                      duration: 3000,
+                    })
+                  }
+                  variant="destructive"
+                >
+                  No Close Button
+                </Button>
+              </div>
+            </div>
+            <div>
+              <p className="text-muted-foreground mb-3 text-sm">
+                Multiple toasts and management
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Button
+                  onClick={() => {
+                    toast.success('First toast');
+                    setTimeout(() => toast.info('Second toast'), 200);
+                    setTimeout(() => toast.warning('Third toast'), 400);
+                  }}
+                >
+                  Multiple Toasts
+                </Button>
+                <Button onClick={() => toast.clear()} variant="outline">
+                  Clear All
+                </Button>
+              </div>
+            </div>
+            <div>
+              <p className="text-muted-foreground mb-3 text-sm">
+                Promise-based toasts (loading → success/error)
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Button
+                  onClick={() => {
+                    const mockPromise = new Promise((resolve) =>
+                      setTimeout(() => resolve('Data loaded'), 2000)
+                    );
+                    toast.promise(mockPromise, {
+                      loading: 'Loading data...',
+                      success: 'Data loaded successfully!',
+                      error: 'Failed to load data',
+                    });
+                  }}
+                >
+                  Promise Success
+                </Button>
+                <Button
+                  onClick={() => {
+                    const mockPromise = new Promise((_, reject) =>
+                      setTimeout(() => reject(new Error('Network error')), 2000)
+                    );
+                    toast
+                      .promise(mockPromise, {
+                        loading: 'Saving changes...',
+                        success: 'Changes saved!',
+                        error: (err: unknown) =>
+                          `Error: ${err instanceof Error ? err.message : 'Unknown error'}`,
+                      })
+                      .catch(() => {});
+                  }}
+                  variant="destructive"
+                >
+                  Promise Error
+                </Button>
+              </div>
+            </div>
+            <div>
+              <p className="text-muted-foreground mb-3 text-sm">
+                Entrance animations (hover to pause, swipe to dismiss)
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Button
+                  onClick={() =>
+                    toast.success('Slide animation', {
+                      entranceAnimation: 'slide',
+                    })
+                  }
+                >
+                  Slide
+                </Button>
+                <Button
+                  onClick={() =>
+                    toast.info('Bounce animation', {
+                      entranceAnimation: 'bounce',
+                    })
+                  }
+                  variant="secondary"
+                >
+                  Bounce
+                </Button>
+                <Button
+                  onClick={() =>
+                    toast.warning('Fade animation', {
+                      entranceAnimation: 'fade',
+                    })
+                  }
+                  variant="warning"
+                >
+                  Fade
+                </Button>
+                <Button
+                  onClick={() =>
+                    toast.error('Scale animation', {
+                      entranceAnimation: 'scale',
+                    })
+                  }
+                  variant="destructive"
+                >
+                  Scale
+                </Button>
+              </div>
+            </div>
+            <div>
+              <p className="text-muted-foreground mb-3 text-sm">
+                Progress bar variants
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Button
+                  onClick={() =>
+                    toast.success('Solid progress', {
+                      progressVariant: 'solid',
+                    })
+                  }
+                >
+                  Solid
+                </Button>
+                <Button
+                  onClick={() =>
+                    toast.info('Gradient progress', {
+                      progressVariant: 'gradient',
+                    })
+                  }
+                  variant="secondary"
+                >
+                  Gradient
+                </Button>
+                <Button
+                  onClick={() =>
+                    toast.warning('Striped progress', {
+                      progressVariant: 'striped',
+                    })
+                  }
+                  variant="warning"
+                >
+                  Striped
+                </Button>
+              </div>
+            </div>
+            <div>
+              <p className="text-muted-foreground mb-3 text-sm">
+                Toast grouping (duplicate messages)
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Button
+                  onClick={() => {
+                    toast.success('New message received', {
+                      groupKey: 'messages',
+                    });
+                  }}
+                >
+                  Send Message (Grouped)
+                </Button>
+                <Button
+                  onClick={() => {
+                    toast.info('File uploaded', { groupKey: 'uploads' });
+                  }}
+                  variant="secondary"
+                >
+                  Upload File (Grouped)
+                </Button>
+              </div>
+            </div>
+            <div>
+              <p className="text-muted-foreground mb-3 text-sm">
+                Custom icons and rich content
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Button
+                  onClick={() =>
+                    toast.success(
+                      <div>
+                        <strong>Custom Icon</strong>
+                        <p className="mt-1 text-xs">
+                          With rich content support
+                        </p>
+                      </div>,
+                      {
+                        icon: <Star className="h-5 w-5" />,
+                      }
+                    )
+                  }
+                >
+                  Custom Icon
+                </Button>
+                <Button
+                  onClick={() =>
+                    toast.info(
+                      <div>
+                        <strong>Rich Content</strong>
+                        <p className="mt-1 text-xs">Supports JSX elements</p>
+                        <Badge variant="primary" className="mt-2">
+                          New
+                        </Badge>
+                      </div>
+                    )
+                  }
+                  variant="secondary"
+                >
+                  Rich Content
+                </Button>
+              </div>
+            </div>
+            <div>
+              <p className="text-muted-foreground mb-3 text-sm">
+                Position per toast (override container position)
+              </p>
+              <div className="grid grid-cols-3 gap-3">
+                <Button
+                  onClick={() =>
+                    toast.success('Top left', { position: 'top-left' })
+                  }
+                  size="sm"
+                >
+                  Top Left
+                </Button>
+                <Button
+                  onClick={() =>
+                    toast.info('Top center', { position: 'top-center' })
+                  }
+                  variant="secondary"
+                  size="sm"
+                >
+                  Top Center
+                </Button>
+                <Button
+                  onClick={() =>
+                    toast.warning('Top right', { position: 'top-right' })
+                  }
+                  variant="warning"
+                  size="sm"
+                >
+                  Top Right
+                </Button>
+                <Button
+                  onClick={() =>
+                    toast.error('Bottom left', { position: 'bottom-left' })
+                  }
+                  variant="destructive"
+                  size="sm"
+                >
+                  Bottom Left
+                </Button>
+                <Button
+                  onClick={() =>
+                    toast.success('Bottom center', {
+                      position: 'bottom-center',
+                    })
+                  }
+                  size="sm"
+                >
+                  Bottom Center
+                </Button>
+                <Button
+                  onClick={() =>
+                    toast.info('Bottom right', { position: 'bottom-right' })
+                  }
+                  variant="secondary"
+                  size="sm"
+                >
+                  Bottom Right
+                </Button>
+              </div>
+            </div>
+            <div>
+              <p className="text-muted-foreground mb-3 text-sm">
+                Priority queue (high priority appears first)
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Button
+                  onClick={() => {
+                    toast.info('Low priority', { priority: 'low' });
+                    toast.warning('Normal priority', { priority: 'normal' });
+                    toast.error('High priority', { priority: 'high' });
+                  }}
+                >
+                  Test Priority Queue
+                </Button>
+              </div>
+            </div>
+            <div>
+              <p className="text-muted-foreground mb-3 text-sm">
+                Expandable toasts (long content with show more/less)
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Button
+                  onClick={() =>
+                    toast.info(
+                      'This is a very long message that will be truncated by default. Click show more to expand and see the full content. This feature is useful for detailed notifications that might be too long to display all at once. ',
+                      { expandable: true, maxLines: 1 }
+                    )
+                  }
+                >
+                  Expandable Toast
+                </Button>
+              </div>
+            </div>
+            <div>
+              <p className="text-muted-foreground mb-3 text-sm">
+                Lifecycle hooks and custom close behavior
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Button
+                  onClick={() =>
+                    toast.success('Toast with lifecycle hooks', {
+                      onShow: () => console.log('Toast shown'),
+                      onHide: () => console.log('Toast hidden'),
+                      onUpdate: () => console.log('Toast updated'),
+                    })
+                  }
+                >
+                  Lifecycle Hooks
+                </Button>
+                <Button
+                  onClick={() =>
+                    toast.warning('Try to close me!', {
+                      onBeforeClose: () => {
+                        // eslint-disable-next-line no-alert
+                        const confirmed = confirm(
+                          'Are you sure you want to close this?'
+                        );
+                        return confirmed;
+                      },
+                    })
+                  }
+                  variant="warning"
+                >
+                  Confirm Before Close
+                </Button>
+              </div>
+            </div>
+          </div>
         </Card>
 
         {/* Divider */}

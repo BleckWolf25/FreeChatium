@@ -10,12 +10,12 @@
  * Tests for ThemeProvider component.
  *
  * @since 2025-10-25
- * @updated 2025-10-25
+ * @updated 2025-10-26
  */
 // ---------- IMPORTS
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, renderHook, act, waitFor } from '@testing-library/react';
-import { ThemeProvider, ThemeContext } from './theme-provider';
+import { ThemeProvider, ThemeContext } from '../theme-provider';
 import { useContext } from 'react';
 
 // ---------- MOCKS
