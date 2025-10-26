@@ -10,7 +10,7 @@
  * Spinner component constants for sizes, colors, speeds, and stroke widths.
  *
  * @since 2025-10-25
- * @updated 2025-10-25
+ * @updated 2025-10-26
  */
 // ---------- CONSTANTS
 /**
@@ -54,12 +54,12 @@ export const SPINNER_SIZES = {
  * ```
  */
 export const SPINNER_COLORS = {
-  primary: 'text-gray-900',
-  secondary: 'text-gray-600',
-  destructive: 'text-red-600',
-  success: 'text-green-600',
-  warning: 'text-yellow-600',
-  white: 'text-white',
+  primary: 'text-primary',
+  secondary: 'text-secondary',
+  destructive: 'text-danger',
+  success: 'text-success',
+  warning: 'text-warning',
+  white: 'text-primary-foreground',
   current: '',
 } as const;
 

@@ -7,54 +7,21 @@
  * @license MIT
  *
  * @description
- * Tailwind CSS v4 configuration with light/dark theme support.
+ * Tailwind CSS v4 minimal configuration.
+ * Theme colors are defined in globals.css using @theme directive.
  *
  * @since 2025-10-24
- * @updated 2025-10-24
+ * @updated 2025-10-26
  *
  * @see {@link https://tailwindcss.com/docs/ | Tailwind CSS Documentation}
- * @see {@link https://tailwindcss.com/docs/theme | Tailwind CSS Themes Documentation}
  */
 // ---------- IMPORTS
 import type { Config } from 'tailwindcss';
 
 // ---------- CONFIGURATION
-/** @type {import('tailwindcss').Config} */
 const config: Config = {
   content: ['./app/**/*.{js,ts,jsx,tsx,mdx}'],
   darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        background: 'hsl(var(--background))',
-        foreground: 'hsl(var(--foreground))',
-        primary: {
-          DEFAULT: 'hsl(var(--primary))',
-          foreground: 'hsl(var(--primary-foreground))',
-        },
-        secondary: {
-          DEFAULT: 'hsl(var(--secondary))',
-          foreground: 'hsl(var(--secondary-foreground))',
-        },
-        accent: {
-          DEFAULT: 'hsl(var(--accent))',
-          foreground: 'hsl(var(--accent-foreground))',
-        },
-        muted: {
-          DEFAULT: 'hsl(var(--muted))',
-          foreground: 'hsl(var(--muted-foreground))',
-        },
-        border: 'hsl(var(--border))',
-        input: 'hsl(var(--input))',
-        ring: 'hsl(var(--ring))',
-      },
-      borderRadius: {
-        lg: 'var(--radius)',
-        md: 'calc(var(--radius) - 2px)',
-        sm: 'calc(var(--radius) - 4px)',
-      },
-    },
-  },
 };
 
 // ---------- EXPORTS

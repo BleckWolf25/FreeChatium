@@ -44,7 +44,13 @@
     "tsBuildInfoFile": ".tsbuildinfo",
     // Path aliases
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["./app/*"],
+      "@/components/*": ["./app/components/*"],
+      "@/hooks/*": ["./app/hooks/*"],
+      "@/lib/*": ["./app/lib/*"],
+      "@/providers/*": ["./app/providers/*"],
+      "@/types/*": ["./app/types/*"],
+      "@/database/*": ["./database/*"]
     }
   },
   // File inclusions

@@ -4,6 +4,6 @@
     "dbaeumer.vscode-eslint",
     "bradlc.vscode-tailwindcss",
     "prisma.prisma",
-    "unifiedjs.vscode-mdx"
+    "vitest.explorer"
   ]
 }

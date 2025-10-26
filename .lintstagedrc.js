@@ -11,7 +11,7 @@
  * Runs ESLint with --fix --max-warnings=0 and Prettier on staged files.
  *
  * @since 2025-10-24
- * @updated 2025-10-24
+ * @updated 2025-10-26
  *
  * @see {@link https://github.com/okonet/lint-staged | Lint-staged docs}
  * @see {@link eslint.config.mjs}
@@ -28,6 +28,7 @@ const config = {
     }
 
     return [
+      'tsc --noEmit',
       `eslint --fix --max-warnings=0 ${filtered.join(' ')}`,
       `prettier --write ${filtered.join(' ')}`,
     ];
