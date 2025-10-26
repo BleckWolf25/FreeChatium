@@ -1,9 +1,9 @@
 /*
  * @file globals.css
  *
- * @version 1.0.1
+ * @version 1.0.0
  * @author BleckWolf25
- * @contributors
+ * @contributors mmesquita23
  * @license MIT
  *
  * @description
@@ -36,6 +36,8 @@
     --input: 240 5.9% 90%;
     --ring: 240 5.9% 10%;
     --radius: 0.5rem;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
   }
 
   .dark {
@@ -52,6 +54,8 @@
     --border: 240 3.7% 15.9%;
     --input: 240 3.7% 15.9%;
     --ring: 240 4.9% 83.9%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
   }
 }
 
@@ -83,4 +87,116 @@
 
 ::view-transition-new(root) {
   z-index: 2;
+}
+
+/* ============================================ */
+/* CARD STYLES                                  */
+/* ============================================ */
+@layer components {
+  .card {
+    /* Base card styles for consistent appearance */
+    background-color: hsl(var(--card));
+    color: hsl(var(--card-foreground));
+    border-radius: var(--radius);
+    box-shadow:
+      0 1px 3px 0 rgba(0, 0, 0, 0.1),
+      0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    transition:
+      box-shadow 0.15s ease-in-out,
+      transform 0.15s ease-in-out;
+  }
+
+  /* Dark mode shadows */
+  .dark .card {
+    box-shadow:
+      0 1px 3px 0 rgba(255, 255, 255, 0.1),
+      0 1px 2px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  /* Elevated card variant - stronger shadows for both light and dark modes */
+  .card-elevated {
+    box-shadow:
+      0 10px 15px -3px rgba(0, 0, 0, 0.1),
+      0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  }
+
+  .dark .card-elevated {
+    box-shadow:
+      0 10px 15px -3px rgba(255, 255, 255, 0.1),
+      0 4px 6px -2px rgba(255, 255, 255, 0.05);
+  }
+
+  /* Hover effects for interactive cards */
+  .card-interactive {
+    cursor: pointer;
+  }
+
+  .card-interactive:hover {
+    box-shadow:
+      0 4px 6px -1px rgba(0, 0, 0, 0.1),
+      0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    transform: translateY(-1px);
+  }
+
+  .dark .card-interactive:hover {
+    box-shadow:
+      0 4px 6px -1px rgba(255, 255, 255, 0.1),
+      0 2px 4px -1px rgba(255, 255, 255, 0.06);
+  }
+
+  /* Focus states */
+  .card:focus-visible,
+  .card:focus-within {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  /* Disabled state */
+  .card-disabled {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  /* Loading state */
+  .card-loading {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.2),
+      transparent
+    );
+    animation: shimmer 1.5s infinite;
+  }
+
+  .dark .card-loading::after {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.1),
+      transparent
+    );
+  }
+}
+
+/* ============================================ */
+/* ANIMATIONS                                   */
+/* ============================================ */
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
 }
