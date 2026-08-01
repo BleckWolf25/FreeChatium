@@ -16,6 +16,9 @@
 // ---------- IMPORTS
 import { type MetadataRoute } from "next"
 
+// ---------- CONFIGURATION
+export const dynamic = "force-static"
+
 // ---------- FUNCTION: sitemap
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
