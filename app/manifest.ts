@@ -17,6 +17,9 @@
 // ---------- IMPORTS
 import { type MetadataRoute } from "next"
 
+// ---------- CONFIGURATION
+export const dynamic = "force-static"
+
 // ---------- FUNCTION: manifest
 export default function manifest(): MetadataRoute.Manifest {
   return {
