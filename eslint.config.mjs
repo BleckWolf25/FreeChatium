@@ -1,7 +1,7 @@
 /**
  * @file eslint.config.mjs
  *
- * @version 1.0.0
+ * @version 1.1.0
  * @author BleckWolf25
  * @license MIT
  *
@@ -12,7 +12,7 @@
  * to enforce code quality, consistent formatting, and prevent common runtime errors.
  *
  * @since 05/07/2026
- * @updated 01/08/2026
+ * @updated 16/12/2026
  */
 // ---------- IMPORTS
 import { defineConfig, globalIgnores } from "eslint/config"

@@ -1,7 +1,7 @@
 /**
  * @file robots.ts
  *
- * @version 1.0.0
+ * @version 1.1.0
  * @author BleckWolf25
  * @license MIT
  *
@@ -11,7 +11,7 @@
  * Sets crawler permissions for all user-agents and points to the XML sitemap.
  *
  * @since 01/08/2026
- * @updated 01/08/2026
+ * @updated 16/12/2026
  */
 // ---------- IMPORTS
 import { type MetadataRoute } from "next"

@@ -1,7 +1,7 @@
 /**
  * @file models.ts
  *
- * @version 1.0.0
+ * @version 1.1.0
  * @author BleckWolf25
  * @license MIT
  *
@@ -12,7 +12,7 @@
  * and handles dynamic model discovery, modality classification, and pricing normalization.
  *
  * @since 15/07/2026
- * @updated 01/08/2026
+ * @updated 16/12/2026
  */
 // ---------- TYPES & INTERFACES
 export type ProviderType = "puter" | "openrouter"
