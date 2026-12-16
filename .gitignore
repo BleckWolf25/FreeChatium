@@ -31,9 +31,15 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+# nix / direnv
+/.direnv/
+
 # env files (can opt-in for committing if needed)
 .env*
 
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# direnv config is committed
+!.envrc

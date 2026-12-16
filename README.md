@@ -8,8 +8,8 @@ FreeChatium is a Next.js application that provides an interactive, accessible, a
 
 ### Prerequisites
 
-- **Node.js** 20.x or higher
-- **pnpm** 9.0.0 or higher
+- **Node.js** 22.x or higher
+- **pnpm** 12.x or higher
 
 ### Installation
 
@@ -79,6 +79,33 @@ pnpm test
 ```bash
 pnpm test:e2e
 ```
+
+## ❄️ NixOS Support
+
+NixOS users get a fully reproducible development environment through Nix flakes — no Docker or containers required.
+
+### Using the dev shell
+
+With flakes enabled, either enter the shell manually:
+
+```bash
+nix develop
+```
+
+or let direnv do it automatically on `cd` (one-time setup):
+
+```bash
+echo "use flake" >> .envrc  # already committed; just allow it
+direnv allow
+```
+
+The shell pins Node.js 22 (same as CI) and pnpm, so `pnpm install && pnpm dev` behaves identically to any other platform. Native dependencies (sharp, esbuild) build through pnpm's own `allowBuilds` policy in `pnpm-workspace.yaml`.
+
+### Notes
+
+- `nix flake check` validates the flake; `nix fmt` formats all `.nix` files with nixfmt.
+- Playwright e2e browsers are not managed by the flake — run `pnpm test:e2e:install` once per checkout. If Playwright's downloaded Chromium fails to launch on NixOS due to missing system libraries, run e2e in CI or with a system-installed browser.
+- Update dependencies of the flake itself deliberately with `nix flake update`, then commit the new `flake.lock`.
 
 ## 🤝 Contributing
 
