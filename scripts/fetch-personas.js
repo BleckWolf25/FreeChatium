@@ -97,9 +97,10 @@ async function run() {
           if (promptMatch2) systemPrompt = promptMatch2[1].trim()
         }
 
-        systemPrompt = systemPrompt.replace(/'/g, "\\'").replace(/\n/g, "\\n")
-        tagline = tagline.replace(/'/g, "\\'")
-        name = name.replace(/'/g, "\\'")
+        // Values are interpolated into the generated file via JSON.stringify,
+        // which escapes backslashes, quotes, and control characters safely.
+        // Manual quote-only escaping here was incomplete (CodeQL: incomplete
+        // string escaping) — a literal backslash before a quote broke output.
 
         const icons = [
           "Sparkles",
@@ -174,11 +175,11 @@ export const PERSONAS: Persona[] = [
 ${personas
   .map(
     (p) => `  {
-    id: '${p.id}',
-    name: '${p.name}',
-    tagline: '${p.tagline}',
+    id: ${JSON.stringify(p.id)},
+    name: ${JSON.stringify(p.name)},
+    tagline: ${JSON.stringify(p.tagline)},
     category: '${p.category}',
-    systemPrompt: '${p.systemPrompt}',
+    systemPrompt: ${JSON.stringify(p.systemPrompt)},
     iconName: '${p.iconName}',
     color: '${p.color}'
   }`
