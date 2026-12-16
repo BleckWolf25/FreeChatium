@@ -1,7 +1,7 @@
 /**
  * @file lint-staged.config.js
  *
- * @version 1.0.0
+ * @version 1.1.0
  * @author BleckWolf25
  * @license MIT
  *
@@ -12,7 +12,7 @@
  * prior to git commit operations.
  *
  * @since 05/07/2026
- * @updated 01/08/2026
+ * @updated 16/12/2026
  */
 // ---------- CONFIGURATION
 const config = {

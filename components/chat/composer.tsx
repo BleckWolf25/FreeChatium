@@ -1,7 +1,7 @@
 /**
  * @file composer.tsx
  *
- * @version 1.0.0
+ * @version 1.1.0
  * @author BleckWolf25
  * @license MIT
  *
@@ -12,7 +12,7 @@
  * persona mentions (@coding, @security, etc.), drag-and-drop file upload previews, and send/stop execution controls.
  *
  * @since 15/07/2026
- * @updated 01/08/2026
+ * @updated 16/12/2026
  */
 
 "use client"

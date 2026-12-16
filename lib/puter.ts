@@ -2,7 +2,7 @@
 /**
  * @file puter.ts
  *
- * @version 1.0.0
+ * @version 1.1.0
  * @author BleckWolf25
  * @license MIT
  *
@@ -13,7 +13,7 @@
  * dynamic model list fetching, authentication status, and error message formatting.
  *
  * @since 15/07/2026
- * @updated 01/08/2026
+ * @updated 16/12/2026
  */
 // ---------- TYPES & GLOBAL DECLARATIONS
 declare global {

@@ -1,7 +1,7 @@
 /**
  * @file document-parser.ts
  *
- * @version 1.0.0
+ * @version 1.1.0
  * @author BleckWolf25
  * @license MIT
  *
@@ -12,7 +12,7 @@
  * generates content snippets, formats structured JSON strings, and returns parsed document objects.
  *
  * @since 15/07/2026
- * @updated 01/08/2026
+ * @updated 16/12/2026
  */
 // ---------- INTERFACES
 export interface ParsedDocument {

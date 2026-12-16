@@ -1,7 +1,7 @@
 /**
  * @file next.config.ts
  *
- * @version 1.0.0
+ * @version 1.1.0
  * @author BleckWolf25
  * @license MIT
  *
@@ -12,7 +12,7 @@
  * in production environments, disables powered-by headers, and bypasses image optimization.
  *
  * @since 10/04/2026
- * @updated 01/08/2026
+ * @updated 16/12/2026
  */
 
 // ---------- IMPORTS

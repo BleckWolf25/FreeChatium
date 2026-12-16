@@ -1,7 +1,7 @@
 /**
  * @file sw.js
  *
- * @version 1.0.0
+ * @version 1.1.0
  * @author BleckWolf25
  * @license MIT
  *
@@ -11,11 +11,11 @@
  * Handles offline caching of static shell assets, fonts, icons, and network request fallback.
  *
  * @since 01/08/2026
- * @updated 01/08/2026
+ * @updated 16/12/2026
  */
 
 // ---------- CONSTANTS
-const CACHE_NAME = "freechatium-v1"
+const CACHE_NAME = "freechatium-v1.1.0"
 const PRECACHE_ASSETS = [
   "/",
   "/logo.svg",

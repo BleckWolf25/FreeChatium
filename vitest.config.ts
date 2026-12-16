@@ -1,7 +1,7 @@
 /**
  * @file vitest.config.ts
  *
- * @version 1.0.0
+ * @version 1.1.0
  * @author BleckWolf25
  * @license MIT
  *
@@ -12,7 +12,7 @@
  * path aliases matching tsconfig, and coverage reporting via v8.
  *
  * @since 24/07/2026
- * @updated 01/08/2026
+ * @updated 16/12/2026
  */
 // ---------- IMPORTS
 import { defineConfig } from "vitest/config"

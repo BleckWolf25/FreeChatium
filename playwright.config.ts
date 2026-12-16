@@ -1,7 +1,7 @@
 /**
  * @file playwright.config.ts
  *
- * @version 1.0.0
+ * @version 1.1.0
  * @author BleckWolf25
  * @license MIT
  *
@@ -13,7 +13,7 @@
  * configurations, and the Next.js dev server for local runs.
  *
  * @since 24/07/2026
- * @updated 01/08/2026
+ * @updated 16/12/2026
  */
 // ---------- IMPORTS
 import { defineConfig, devices } from "@playwright/test"

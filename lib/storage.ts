@@ -1,7 +1,7 @@
 /**
  * @file storage.ts
  *
- * @version 1.0.0
+ * @version 1.1.0
  * @author BleckWolf25
  * @license MIT
  *
@@ -12,7 +12,7 @@
  * Includes debounced Puter KV sync logic and linear active thread tree resolution.
  *
  * @since 15/07/2026
- * @updated 01/08/2026
+ * @updated 16/12/2026
  */
 // ---------- IMPORTS
 import { isPuterAvailable } from "./puter"
