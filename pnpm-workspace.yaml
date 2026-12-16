@@ -24,3 +24,11 @@ minimumReleaseAgeExclude:
   - "@next/swc-win32-x64-msvc@16.5.2"
   - eslint-config-next@16.5.2
   - next@16.5.2
+
+overrides:
+  # GHSA-g3hv-75wg-m249 / GHSA-c859-jr93-m5j4: DoS via globparts amplification
+  # and minimatch.escape() mismatch; patched in >= 11.0.8 (eslint tooling only)
+  "minimatch@>=7 <11.0.8": "11.0.13"
+  # GHSA-238p-pmpm-9mq7: trust restriction bypass via prototype pollution;
+  # patched in >= 0.18.2 (covers rehype-katex / micromark-extension-math ranges)
+  "katex@>=0.11 <0.18.2": "^0.19.1"
