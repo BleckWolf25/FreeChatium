@@ -1,7 +1,7 @@
 /**
  * @file route.ts
  *
- * @version 1.0.0
+ * @version 1.1.0
  * @author BleckWolf25
  * @license MIT
  *
@@ -12,7 +12,7 @@
  * injects system prompts, validates API credentials, and streams Server-Sent Events back to the client.
  *
  * @since 15/07/2026
- * @updated 01/08/2026
+ * @updated 16/12/2026
  */
 // ---------- IMPORTS
 import { type NextRequest, NextResponse } from "next/server"

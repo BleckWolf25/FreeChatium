@@ -2,7 +2,7 @@
 /**
  * @file fetch-personas.js
  *
- * @version 1.0.0
+ * @version 1.1.0
  * @author BleckWolf25
  * @license MIT
  *
@@ -13,7 +13,7 @@
  * formats category mappings and color styles, and outputs the generated lib/personas.ts file.
  *
  * @since 05/07/2026
- * @updated 01/08/2026
+ * @updated 16/12/2026
  */
 // ---------- IMPORTS
 import https from "https"

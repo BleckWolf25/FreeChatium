@@ -1,7 +1,7 @@
 /**
  * @file layout.tsx
  *
- * @version 1.0.0
+ * @version 1.1.0
  * @author BleckWolf25
  * @license MIT
  *
@@ -12,7 +12,7 @@
  * JSON-LD structured data schemas, theme providers, Puter.js SDK wrapper, and Vercel Analytics integration.
  *
  * @since 15/07/2026
- * @updated 01/08/2026
+ * @updated 16/12/2026
  */
 // ---------- IMPORTS
 import { type Metadata, type Viewport } from "next"

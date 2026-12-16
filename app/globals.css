@@ -1,7 +1,7 @@
 /**
  * @file globals.css
  *
- * @version 1.0.0
+ * @version 1.1.0
  * @author BleckWolf25
  * @license MIT
  *
@@ -12,7 +12,7 @@
  * Defines custom CSS variables for colors, fonts, and border radii. Implements dark mode support and custom scrollbar styling.
  *
  * @since 15/07/2026
- * @updated 01/08/2026
+ * @updated 16/12/2026
  */
 /* ---------- IMPORTS */
 @import "tailwindcss";

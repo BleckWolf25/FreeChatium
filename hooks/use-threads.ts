@@ -1,7 +1,7 @@
 /**
  * @file use-threads.ts
  *
- * @version 1.0.0
+ * @version 1.1.0
  * @author BleckWolf25
  * @license MIT
  *
@@ -12,7 +12,7 @@
  * maintaining active selection states, generating unique IDs, and persisting data to storage.
  *
  * @since 15/07/2026
- * @updated 01/08/2026
+ * @updated 16/12/2026
  */
 // ---------- IMPORTS
 import { useState, useEffect, useCallback } from "react"

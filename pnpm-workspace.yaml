@@ -12,3 +12,23 @@ minimumReleaseAgeExclude:
   - "@assistant-ui/store@0.3.1"
   - assistant-stream@0.3.30
   - jsdom@30.0.1
+  - "@next/env@16.5.2"
+  - "@next/eslint-plugin-next@16.5.2"
+  - "@next/swc-darwin-arm64@16.5.2"
+  - "@next/swc-darwin-x64@16.5.2"
+  - "@next/swc-linux-arm64-gnu@16.5.2"
+  - "@next/swc-linux-arm64-musl@16.5.2"
+  - "@next/swc-linux-x64-gnu@16.5.2"
+  - "@next/swc-linux-x64-musl@16.5.2"
+  - "@next/swc-win32-arm64-msvc@16.5.2"
+  - "@next/swc-win32-x64-msvc@16.5.2"
+  - eslint-config-next@16.5.2
+  - next@16.5.2
+
+overrides:
+  # GHSA-g3hv-75wg-m249 / GHSA-c859-jr93-m5j4: DoS via globparts amplification
+  # and minimatch.escape() mismatch; patched in >= 11.0.8 (eslint tooling only)
+  "minimatch@>=7 <11.0.8": "11.0.13"
+  # GHSA-238p-pmpm-9mq7: trust restriction bypass via prototype pollution;
+  # patched in >= 0.18.2 (covers rehype-katex / micromark-extension-math ranges)
+  "katex@>=0.11 <0.18.2": "^0.19.1"
