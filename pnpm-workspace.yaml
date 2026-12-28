@@ -32,3 +32,8 @@ overrides:
   # GHSA-238p-pmpm-9mq7: trust restriction bypass via prototype pollution;
   # patched in >= 0.18.2 (covers rehype-katex / micromark-extension-math ranges)
   "katex@>=0.11 <0.18.2": "^0.19.1"
+  # GHSA-wp8c-jm64-5g84: DoS via mis-paired low surrogates in parse5;
+  # patched in >= 8.1.1. hast-util-from-html 2.0.x still pins parse5 ^7,
+  # so lift it to 2.1.0, which supports parse5 8.
+  "hast-util-from-html@>=2.0.0 <2.1.0": "2.1.0"
+  "parse5@>=7 <8.1.1": "8.1.1"
